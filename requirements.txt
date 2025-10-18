@@ -1,0 +1,21 @@
+# 数据库
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+alembic==1.13.1
+
+# 数据处理
+pandas==2.1.4
+numpy==1.26.2
+
+# 数据源
+akshare==1.17.68
+
+# 配置管理
+pyyaml==6.0.1
+python-dotenv==1.0.0
+
+# 日志
+colorlog==6.8.0
+
+# 工具
+tqdm==4.66.1

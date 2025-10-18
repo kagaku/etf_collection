@@ -1,0 +1,24 @@
+database:
+  host: ${DB_HOST:localhost}
+  port: ${DB_PORT:5433}
+  database: ${DB_NAME:etf_db}
+  username: ${DB_USER:postgres}
+  password: ${DB_PASSWORD:82JX0DykRyTzGC60Mcvr}
+
+collector:
+  etf_list_path: input/list/fund_list_all_etf.csv
+  batch_size: 5           # 减少批次大小，避免触发限流
+  request_delay: 15.0     # 大幅增加延迟到15秒（issue中10秒都被限流）
+  max_retries: 5          # 增加重试次数
+  enable_concurrent: false
+  max_workers: 1
+  memory_cleanup_interval: 20  # 每20个ETF清理一次内存
+
+monitoring:
+  enable_alerts: true
+  enable_email: false
+  smtp_host: smtp.gmail.com
+  smtp_port: 587
+  alert_thresholds:
+    max_failure_rate: 0.1
+    max_duration_minutes: 30
